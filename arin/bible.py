@@ -25,7 +25,12 @@ def facts_known_by(facts, episode):
     A viewer on episode 2 knows facts from episodes 1 and 2, not 3.
     Keep the facts in their original order.
     """
-    raise NotImplementedError("Task 1")
+    known = []
+    for fact in facts:
+        if fact['episode']<=episode:
+            known.append(fact)
+    return known
+
 
 
 def search(facts, question, episode, limit=3):
