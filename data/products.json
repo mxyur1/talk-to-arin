@@ -1,0 +1,5 @@
+{
+  "animated_short": {"name": "Animated short, 20 to 30 seconds", "price_pence": 6000},
+  "mascot_pack": {"name": "Mascot pack, 1 character and 10 images", "price_pence": 8000},
+  "monthly_four": {"name": "Four animated shorts in a month", "price_pence": 20000}
+}

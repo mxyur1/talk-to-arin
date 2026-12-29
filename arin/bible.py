@@ -1,0 +1,39 @@
+"""The story bible: what is true in the story, and when the viewer learns it."""
+
+import json
+from pathlib import Path
+
+DATA = Path(__file__).parent.parent / "data"
+
+# Words too common to help a search.
+STOPWORDS = {
+    "a", "an", "and", "are", "did", "do", "does", "for", "he", "his", "how",
+    "in", "is", "it", "me", "of", "on", "the", "to", "was", "what", "when",
+    "who", "why", "you", "your",
+}
+
+
+def load_facts():
+    """Return every fact in the story as a list of dicts. (Done for you.)"""
+    with open(DATA / "bible.json", encoding="utf-8") as f:
+        return json.load(f)["facts"]
+
+
+def facts_known_by(facts, episode):
+    """Return only the facts a viewer knows after watching up to `episode`.
+
+    A viewer on episode 2 knows facts from episodes 1 and 2, not 3.
+    Keep the facts in their original order.
+    """
+    raise NotImplementedError("Task 1")
+
+
+def search(facts, question, episode, limit=3):
+    """Return up to `limit` facts that help answer `question`, best first.
+
+    1. Throw away facts the viewer has not reached. Reuse facts_known_by.
+    2. Split the question into lowercase words. Drop punctuation and STOPWORDS.
+    3. Score each fact: how many question words appear in its text or topic?
+    4. Drop facts that score 0. Sort the rest, highest score first.
+    """
+    raise NotImplementedError("Task 2")

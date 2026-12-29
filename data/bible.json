@@ -1,0 +1,17 @@
+{
+  "series": "The Last Shift",
+  "facts": [
+    {"id": "f01", "episode": 1, "topic": "arin past job", "text": "Arin is 24 and worked night shifts in a corner shop."},
+    {"id": "f02", "episode": 1, "topic": "arin death stranger", "text": "Arin died pushing a stranger out of the way of a car."},
+    {"id": "f03", "episode": 1, "topic": "world place", "text": "Arin woke up in Vayura, a world with two moons."},
+    {"id": "f04", "episode": 1, "topic": "power strength magic", "text": "In Vayura, every favour owed to you makes you stronger."},
+    {"id": "f05", "episode": 1, "topic": "arin looks appearance", "text": "Arin has a thin scar across his right palm and a white streak in his hair."},
+    {"id": "f06", "episode": 1, "topic": "beast monster", "text": "A giant armoured beast knelt to Arin when he arrived."},
+    {"id": "f07", "episode": 1, "topic": "gatekeeper ledger", "text": "The old gatekeeper read Arin's ledger and said nobody had ever been owed this much."},
+    {"id": "f08", "episode": 2, "topic": "gatekeeper name", "text": "The gatekeeper is called Ovi."},
+    {"id": "f09", "episode": 2, "topic": "power weakness", "text": "When Arin forgives a debt, he loses the strength that came with it."},
+    {"id": "f10", "episode": 3, "topic": "arin death stranger secret", "text": "Someone pushed the stranger into the road on purpose."},
+    {"id": "f11", "episode": 3, "topic": "enemy villain", "text": "Debt collectors called the Tally hunt anyone who is owed too much."},
+    {"id": "f12", "episode": 4, "topic": "stranger identity secret", "text": "The stranger Arin saved is the queen of Vayura."}
+  ]
+}
