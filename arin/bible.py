@@ -48,16 +48,25 @@ def search(facts, question, episode, limit=3):
     3. Score each fact: how many question words appear in its text or topic?
     4. Drop facts that score 0. Sort the rest, highest score first.
     """
+    # Clean the question into a list of words
     question_words = clean_words(question)
     scored = []
+
+    # Only look at cards the fan is allowed to see
     for fact in facts_known_by(facts, episode):
         fact_words = clean_words(fact["text"] + " " + fact["topic"])
+
+        # One point for each question word found on the card
         score = 0
         for word in question_words:
             if word in fact_words:
                 score = score + 1
+
+        # No points means the card doesn't help
         if score > 0:
             scored.append((score, fact))
+
+    # Best scores first, then keep only the cards
     scored.sort(key=lambda pair: pair[0], reverse=True)
     best = [fact for score, fact in scored]
     return best[:limit]
