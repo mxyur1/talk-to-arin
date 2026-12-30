@@ -31,7 +31,14 @@ def facts_known_by(facts, episode):
             known.append(fact)
     return known
 
-
+def clean_words(text):
+    """Return the useful words in text, lowercase and without punctuation."""
+    words = []
+    for word in text.lower().split():
+        word = word.strip(".,?!")
+        if word not in STOPWORDS:
+            words.append(word)
+    return words 
 
 def search(facts, question, episode, limit=3):
     """Return up to `limit` facts that help answer `question`, best first.
@@ -41,4 +48,16 @@ def search(facts, question, episode, limit=3):
     3. Score each fact: how many question words appear in its text or topic?
     4. Drop facts that score 0. Sort the rest, highest score first.
     """
-    raise NotImplementedError("Task 2")
+    question_words = clean_words(question)
+    scored = []
+    for fact in facts_known_by(facts, episode):
+        fact_words = clean_words(fact["text"] + " " + fact["topic"])
+        score = 0
+        for word in question_words:
+            if word in fact_words:
+                score = score + 1
+        if score > 0:
+            scored.append((score, fact))
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+    best = [fact for score, fact in scored]
+    return best[:limit]
