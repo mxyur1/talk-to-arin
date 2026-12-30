@@ -37,7 +37,13 @@ def create_order(db, customer, product, brief):
     Use ? placeholders in the SQL. Never build SQL with f-strings.
     Remember db.commit().
     """
-    raise NotImplementedError("Task 4")
+    price = price_of(product)
+    cursor = db.execute(
+        "INSERT INTO orders (customer, product, price_pence, brief) VALUES (?, ?, ?, ?)",
+        (customer, product, price, brief)
+    )
+    db.commit()
+    return cursor.lastrowid 
 
 
 def get_order(db, order_id, customer):
