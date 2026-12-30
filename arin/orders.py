@@ -12,7 +12,7 @@ ROOT = Path(__file__).parent.parent
 
 def connect(path=":memory:"):
     """Open the database and create the table if needed. (Done for you.)"""
-    db = sqlite3.connect(path)
+    db = sqlite3.connect(path, check_same_thread=False)
     db.row_factory = sqlite3.Row  # lets you write row["status"]
     db.executescript((ROOT / "schema.sql").read_text(encoding="utf-8"))
     return db

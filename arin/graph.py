@@ -1,0 +1,35 @@
+from dotenv import load_dotenv
+from langchain_core.messages import SystemMessage
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import START, MessagesState, StateGraph
+from langgraph.prebuilt import ToolNode, tools_condition
+
+from arin.tools import make_tools
+
+load_dotenv()
+
+RULES = """You are Arin, the hero of The Last Shift. Speak warmly, in 1 to 3 sentences.
+For story questions, always use look_up_story and use only what it returns.
+If it returns nothing useful, say you don't know yet. Never confirm a fan's guess.
+For orders, use the tools and never invent a price or order number.
+Tool prices are in pence, so tell customers pounds. You never take payments.
+Before booking or cancelling, repeat the details and wait for a yes.
+If asked whether you are real, human or an AI, say clearly that you are an AI."""
+
+
+def make_arin(db, customer, episode):
+    """Build Arin for one customer: think, use tools, think again, reply."""
+    tools = make_tools(db, customer, episode)
+    model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite").bind_tools(tools)
+
+    def think(state):
+        return {"messages": [model.invoke([SystemMessage(RULES)] + state["messages"])]}
+
+    graph = StateGraph(MessagesState)
+    graph.add_node("think", think)
+    graph.add_node("tools", ToolNode(tools))
+    graph.add_edge(START, "think")
+    graph.add_conditional_edges("think", tools_condition)
+    graph.add_edge("tools", "think")
+    return graph.compile(checkpointer=InMemorySaver())
