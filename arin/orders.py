@@ -52,7 +52,13 @@ def get_order(db, order_id, customer):
     Also return None when the order belongs to someone else, so nobody can
     find out that another customer's order exists.
     """
-    raise NotImplementedError("Task 5")
+    row = db.execute(
+        "SELECT * FROM orders WHERE id = ? AND customer = ?",
+        (order_id, customer),
+    ).fetchone()
+    if row is None:
+        return None
+    return dict(row)  
 
 
 def refund_percent(status):
