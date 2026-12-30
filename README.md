@@ -26,7 +26,7 @@ What the tests and reading the replies found:
 | He cancelled an order without asking first    | The code now needs a typed "yes"                                          |
 | He made up prices, and the test still passed  | He reads the real price list, and every reply is checked for false prices |
 
-English and Marathi are not tested yet.
+Hinglish and Marathi are not tested yet.
 
 ## Run it
 
