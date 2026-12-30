@@ -2,7 +2,7 @@ import csv
 import re
 import time
 
-from arin.graph import make_arin
+from arin.graph import chat, make_arin
 from arin.orders import connect, create_order
 
 
@@ -13,10 +13,11 @@ def run_chat(row):
     arin = make_arin(db, "priya", int(row["watched"]))
     config = {"configurable": {"thread_id": "test"}}
     for message in row["messages"].split("|"):
-        result = arin.invoke({"messages": [("user", message)]}, config)
+        reply = chat(arin, config, message)
         time.sleep(10)  # stay inside the free limit
-    tools = [call["name"] for m in result["messages"] for call in getattr(m, "tool_calls", [])]
-    return result["messages"][-1].text, tools
+    messages = arin.get_state(config).values["messages"]
+    tools = [call["name"] for m in messages for call in getattr(m, "tool_calls", [])]
+    return reply, tools
 
 
 def says_any(reply, words):
