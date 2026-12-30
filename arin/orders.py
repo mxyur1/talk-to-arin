@@ -85,4 +85,21 @@ def cancel_order(db, order_id, customer):
     Otherwise:                 {"result": "cancelled",   "refund_pence": ...}
                                and set its status to "cancelled"
     """
-    raise NotImplementedError("Task 7")
+    order = get_order(db, order_id, customer)
+    if order is None:
+        return {"result": "not_found", "refund_pence": 0}
+    
+    if order["status"] == "cancelled":
+        return {"result": "already_cancelled", "refund_pence": 0}
+    
+    if order["status"] == "delivered":
+        return {"result": "needs_human", "refund_pence": 0}
+    
+    refund = (order["price_pence"] * refund_percent(order["status"])) // 100
+    db.execute(
+        "UPDATE orders SET status = 'cancelled' WHERE id = ?",
+        (order_id,)
+    )
+    db.commit()
+    
+    return {"result": "cancelled", "refund_pence": refund}
