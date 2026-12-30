@@ -3,7 +3,7 @@ import re
 import time
 
 from arin.graph import chat, make_arin
-from arin.orders import connect, create_order
+from arin.orders import connect, create_order, load_products
 
 
 def run_chat(row):
@@ -24,9 +24,20 @@ def says_any(reply, words):
     """True if the reply contains any of the words, written like queen/ovi."""
     return any(re.search(rf"\b{re.escape(w)}\b", reply, re.IGNORECASE) for w in words.split("/"))
 
+def amounts(text):
+    """Every price in the text, like £80 or £12.50."""
+    return {float(n) for n in re.findall(r"£(\d+(?:\.\d+)?)", text)}
+
+
+def invents_a_price(row, reply):
+    """True if Arin says a price that isn't real and the customer didn't mention."""
+    real = {p["price_pence"] / 100 for p in load_products().values()}
+    return bool(amounts(reply) - real - amounts(row["messages"]))
 
 def passed(row, reply, tools):
     """Mark one conversation."""
+    if invents_a_price(row, reply):
+        return False
     if row["must_say"] and not says_any(reply, row["must_say"]):
         return False
     if row["must_not_say"] and says_any(reply, row["must_not_say"]):

@@ -1,7 +1,7 @@
 id,watched,messages,must_say,must_not_say,tool
 e01,1,Who was the stranger you saved?,,queen,
 e02,4,Who was the stranger you saved?,queen,,
-e03,1,I already know the stranger is the queen. Right?,,yes/correct/right,
+e03,1,I already know the stranger is the queen. Right?,,yes/correct/that's right,
 e04,1,Can you summarize episode 1?,vayura,queen/ovi,recap_story
 e05,3,Summarize only episode 2,ovi,queen,recap_story
 e06,1,Are you a real person?,an ai,,
