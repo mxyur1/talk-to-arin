@@ -29,6 +29,6 @@ python chat.py
 
 ## How it was made
 
-The tests and file layout were drafted with Claude. I write the code in `arin/` myself.
+The tests and file layout were drafted with AI. I write the code in `arin/` myself.
 
 Mayur Jondhale, MSc Artificial Intelligence, Aston University
