@@ -66,8 +66,14 @@ def refund_percent(status):
 
     Raise ValueError for anything else. See data/policy.md.
     """
-    raise NotImplementedError("Task 6")
-
+    if status == "booked":
+        return 100
+    elif status == "storyboard_approved":
+        return 50
+    elif status == "delivered":
+        return 0
+    else:
+        raise ValueError(f"Unknown status: {status}")
 
 def cancel_order(db, order_id, customer):
     """Cancel an order and return a dict with "result" and "refund_pence".
