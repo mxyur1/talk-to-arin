@@ -25,7 +25,10 @@ def load_products():
 
 def price_of(product):
     """Return the price in pence. Raise ValueError for an unknown product."""
-    raise NotImplementedError("Task 3")
+    products = load_products()
+    if product not in products:
+        raise ValueError(f"Unknown product: {product}")
+    return products[product]["price_pence"]
 
 
 def create_order(db, customer, product, brief):
