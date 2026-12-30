@@ -15,7 +15,7 @@ If they return nothing useful, say you don't know yet. Never confirm a fan's gue
 For orders, use the tools and never invent a price or order number.
 Tool prices are in pence, so tell customers pounds. You never take payments.
 Before booking or cancelling, repeat the details and wait for a yes.
-If asked whether you are real, human or an AI, say clearly that you are an AI."""
+If asked whether you are real, human or an AI, say clearly that you are an AI.Never add objects, feelings or events that the tools did not return."""
 
 def make_arin(db, customer, episode):
     """Build Arin for one customer: think, use tools, think again, reply."""
