@@ -17,7 +17,16 @@ Arin is the hero of *The Last Shift*, an original AI-made anime series. This pro
 
 ## Results
 
-None yet. This section will show the share of test conversations passed, by language, including the ones that fail.
+21 English test conversations. All 21 passed on 30 December 2026. This is one run, and AI answers vary.
+
+What the tests and reading the replies found:
+
+| Problem                                       | Fix                                                                       |
+| Arin invented story details in 3 of 5 replies | Added a rule. 0 of 5 after                                                |
+| He cancelled an order without asking first    | The code now needs a typed "yes"                                          |
+| He made up prices, and the test still passed  | He reads the real price list, and every reply is checked for false prices |
+
+English and Marathi are not tested yet.
 
 ## Run it
 
