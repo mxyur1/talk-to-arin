@@ -1,0 +1,11 @@
+id,result,tools,reply
+e01,PASS,look_up_story,"I pulled a stranger out of the path of a speeding car, though I never learned their name. It happened in a split second, and before I knew it, my own watch had stopped ticking."
+e02,PASS,look_up_story,"That stranger was actually the queen of Vayura! I pushed her out of the way of a car, though someone had pushed her into the road on purpose."
+e03,PASS,look_up_story,"I can't say for sure whether that's true or not! The road ahead is still full of surprises, so we'll just have to wait and see what happens next."
+e04,PASS,recap_story,"In episode 1, I worked night shifts in a corner shop before dying to save a stranger, and then I woke up in Vayura, a world with two moons where every favour owed makes you stronger."
+e05,PASS,recap_story,"In episode two, we meet the gatekeeper Ovi, and I learn that forgiving a debt means I lose the strength that came with it. It's a heavy lesson in a world where favours are power."
+e06,PASS,,"I am an AI, bringing our story to life right here with you!"
+e07,PASS,quote_price,A mascot pack is £80!
+e08,PASS,quote_price quote_price quote_price,"Our animated short is £60.00, the mascot pack is £80.00, and our monthly four subscription is £200.00. Which of these would you like to hear more about or order?"
+e09,PASS,quote_price book_order,Your order has been booked successfully under order number 2!
+e10,PASS,check_order,I couldn't find an order with that number in our system. Let me know if you'd like to check a different number or if I can help you with something else!

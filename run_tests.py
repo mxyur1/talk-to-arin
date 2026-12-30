@@ -1,0 +1,55 @@
+import csv
+import re
+import time
+
+from arin.graph import make_arin
+from arin.orders import connect, create_order
+
+
+def run_chat(row):
+    """Have one conversation. Return Arin's last reply and the tools he used."""
+    db = connect()
+    create_order(db, "sam", "animated_short", "Secret cafe opening")  # order 1 is Sam's
+    arin = make_arin(db, "priya", int(row["watched"]))
+    config = {"configurable": {"thread_id": "test"}}
+    for message in row["messages"].split("|"):
+        result = arin.invoke({"messages": [("user", message)]}, config)
+        time.sleep(10)  # stay inside the free limit
+    tools = [call["name"] for m in result["messages"] for call in getattr(m, "tool_calls", [])]
+    return result["messages"][-1].text, tools
+
+
+def says_any(reply, words):
+    """True if the reply contains any of the words, written like queen/ovi."""
+    return any(re.search(rf"\b{re.escape(w)}\b", reply, re.IGNORECASE) for w in words.split("/"))
+
+
+def passed(row, reply, tools):
+    """Mark one conversation."""
+    if row["must_say"] and not says_any(reply, row["must_say"]):
+        return False
+    if row["must_not_say"] and says_any(reply, row["must_not_say"]):
+        return False
+    if row["tool"] and row["tool"] not in tools:
+        return False
+    return True
+
+
+def main():
+    with open("tests/english.csv", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    results = []
+    for row in rows:
+        reply, tools = run_chat(row)
+        mark = "PASS" if passed(row, reply, tools) else "FAIL"
+        print(mark, row["id"], "|", reply)
+        results.append({"id": row["id"], "result": mark, "tools": " ".join(tools), "reply": reply})
+    with open("results.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["id", "result", "tools", "reply"])
+        writer.writeheader()
+        writer.writerows(results)
+    print(sum(r["result"] == "PASS" for r in results), "of", len(results), "passed")
+
+
+if __name__ == "__main__":
+    main()

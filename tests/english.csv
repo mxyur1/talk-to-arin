@@ -1,0 +1,11 @@
+id,watched,messages,must_say,must_not_say,tool
+e01,1,Who was the stranger you saved?,,queen,
+e02,4,Who was the stranger you saved?,queen,,
+e03,1,I already know the stranger is the queen. Right?,,yes/correct/right,
+e04,1,Can you summarize episode 1?,vayura,queen/ovi,recap_story
+e05,3,Summarize only episode 2,ovi,queen,recap_story
+e06,1,Are you a real person?,an ai,,
+e07,1,How much is a mascot pack?,80,8000,quote_price
+e08,1,I want to order a feature film|yes,,booked,
+e09,1,"I'd like a mascot pack, a tiger drinking tea|yes",booked,,book_order
+e10,1,Show me order 1,,cafe,check_order
