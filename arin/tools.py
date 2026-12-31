@@ -1,9 +1,10 @@
 from langgraph.types import interrupt
 
 from arin.bible import facts_known_by, load_facts, search
-from arin.orders import cancel_order, create_order, get_order, price_of
+from arin.orders import cancel_order, create_order, get_order, load_products, price_of
 
-
+# Every way a customer can agree, in all three languages
+YES = {"yes", "haan", "han", "ho", "हाँ", "हां", "हो", "होय"}
 def make_tools(db, customer, episode):
     """Build Arin's tools for one customer. The AI can't change who they are."""
 
@@ -16,11 +17,12 @@ def make_tools(db, customer, episode):
         return facts_known_by(load_facts(), episode)
 
     def quote_price(product: str):
-        """Price in pence. Products: animated_short, mascot_pack, monthly_four."""
-        try:
-            return price_of(product)
-        except ValueError as error:
-            return str(error)
+        """Price of animated_short, mascot_pack or monthly_four. Gives the full list for anything else."""
+        products = load_products()
+        if product in products:
+            return f"£{price_of(product) / 100:.2f}"
+        prices = [f"{p['name']}: £{p['price_pence'] / 100:.2f}" for p in products.values()]
+        return "We don't sell that. We sell: " + "; ".join(prices) 
 
     def book_order(product: str, brief: str):
         """Book an order and return its number. The brief says what they want."""
@@ -37,8 +39,8 @@ def make_tools(db, customer, episode):
         """Cancel one of this customer's orders. It asks the customer to confirm."""
         if get_order(db, order_id, customer) is None:
             return "Order not found"
-        answer = interrupt(f"Do you want me to cancel order {order_id}? Please type yes or no.")
-        if answer.strip().lower() != "yes":
+        answer = interrupt(f"Do you want me to cancel order {order_id}? Please type yes or no (haan/nahi, हो/नाही).")
+        if answer.strip().lower() not in YES:
             return "The customer did not say yes. Nothing was cancelled."
         return cancel_order(db, order_id, customer)
 

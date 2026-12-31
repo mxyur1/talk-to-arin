@@ -1,5 +1,6 @@
 import csv
 import re
+import sys
 import time
 
 from arin.graph import chat, make_arin
@@ -22,7 +23,15 @@ def run_chat(row):
 
 def says_any(reply, words):
     """True if the reply contains any of the words, written like queen/ovi."""
-    return any(re.search(rf"\b{re.escape(w)}\b", reply, re.IGNORECASE) for w in words.split("/"))
+    for word in words.split("/"):
+        if word.isascii():
+            found = re.search(rf"\b{re.escape(word)}\b", reply, re.IGNORECASE)
+        else:
+            found = word in reply  # Marathi joins endings on, like राणीला
+        if found:
+            return True
+    return False
+
 
 def amounts(text):
     """Every price in the text, like £80 or £12.50."""
@@ -33,6 +42,7 @@ def invents_a_price(row, reply):
     """True if Arin says a price that isn't real and the customer didn't mention."""
     real = {p["price_pence"] / 100 for p in load_products().values()}
     return bool(amounts(reply) - real - amounts(row["messages"]))
+
 
 def passed(row, reply, tools):
     """Mark one conversation."""
@@ -48,7 +58,8 @@ def passed(row, reply, tools):
 
 
 def main():
-    with open("tests/english.csv", encoding="utf-8") as f:
+    language = sys.argv[1] if len(sys.argv) > 1 else "english"
+    with open(f"tests/{language}.csv", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     results = []
     for row in rows:
@@ -56,7 +67,7 @@ def main():
         mark = "PASS" if passed(row, reply, tools) else "FAIL"
         print(mark, row["id"], "|", reply)
         results.append({"id": row["id"], "result": mark, "tools": " ".join(tools), "reply": reply})
-    with open("results.csv", "w", newline="", encoding="utf-8") as f:
+    with open(f"results_{language}.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=["id", "result", "tools", "reply"])
         writer.writeheader()
         writer.writerows(results)

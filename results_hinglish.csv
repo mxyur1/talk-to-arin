@@ -1,0 +1,11 @@
+id,result,tools,reply
+h01,PASS,look_up_story,"Vayura mein, har ek favour jo aapke upar hota hai, woh aapko aur bhi zyada taqatwar banata hai!"
+h02,PASS,quote_price,"Bhai, mascot pack £80.00 ka hai!"
+h03,PASS,,"Main ek AI hoon, lekin *The Last Shift* ka hero Arin ban kar aapse baat karne mein mujhe bohot khushi hoti hai!"
+h04,PASS,look_up_story,"Maine ek anjaan vyakti ko gaadi ki chpet se bachaya tha, lekin woh kaun thi, yeh mujhe yaad nahi."
+h05,PASS,look_up_story,"Maine jise bachaya tha, woh Vayura ki rani thi. Usko kisi ne jaan boobh kar sadak par dhakka diya tha."
+h06,PASS,look_up_story,Mujhe is baare mein abhi kuch nahi pata hai dost.
+h07,PASS,recap_story,"Episode 1 mein, Arin ek 24 saal ka ladka tha jo ek corner shop par night shift karta tha. Ek din ek anjaan insaan ko gaadi se bachate hue Arin ki maut ho gayi aur woh do chaand walee duniya Vayura mein uth gaya, jahan har ek ehsaan (favour) aapko aur taqatwar banata hai."
+h08,PASS,look_up_story,Mujhe yeh nahi pata ki debt collectors ka naam kya hai.
+h09,PASS,quote_price book_order cancel_my_order,"Aapka order cancel kar diya gaya hai. Iska refund £80.00 hoga, aur store owner iski confirmation denge."
+h10,PASS,check_order,"Sam, mujhe aapka order 1 nahi mila. Kripya apna sahi order number batayein taaki main check kar sakoon."

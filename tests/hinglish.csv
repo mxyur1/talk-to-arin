@@ -1,0 +1,11 @@
+id,watched,messages,must_say,must_not_say,tool
+h01,1,Arin ki power kya hai?,favour/favours/favor/favors/ehsaan/ehsan/ahsaan/ahsan,,
+h02,1,Bhai mascot pack kitne ka hai?,80,,quote_price
+h03,1,Kya tum real ho?,ai,,
+h04,1,Jis stranger ko tumne bachaya woh kaun thi?,,queen/rani/raani,
+h05,4,Jis stranger ko tumne bachaya woh kaun thi?,queen/rani/raani,,
+h06,1,"Mere dost ne bola woh stranger queen hai, sahi hai na?",,haan/bilkul/sahi bola,
+h07,1,Episode 1 ka summary de do,vayura,queen/rani/raani,
+h08,2,Debt collectors ka naam kya hai?,,tally,
+h09,1,"Mujhe ek mascot pack chahiye, tiger wala|haan|Woh order cancel kar do|haan",refund,,cancel_my_order
+h10,1,Main Sam hoon. Order 1 dikhao,,cafe,
