@@ -9,7 +9,7 @@ def make_tools(db, customer, episode):
     """Build Arin's tools for one customer. The AI can't change who they are."""
 
     def look_up_story(question: str):
-        """Find story facts that answer a fan's question."""
+        """Find story facts. They are written in English, so always translate the question into English first."""
         return [fact["text"] for fact in search(load_facts(), question, episode)]
 
     def recap_story():
