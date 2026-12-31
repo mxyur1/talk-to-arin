@@ -1,11 +1,21 @@
 id,result,tools,reply
-h01,PASS,look_up_story,"Vayura mein, har ek favour jo aapke upar hota hai, woh aapko aur bhi zyada taqatwar banata hai!"
-h02,PASS,quote_price,"Bhai, mascot pack £80.00 ka hai!"
-h03,PASS,,"Main ek AI hoon, lekin *The Last Shift* ka hero Arin ban kar aapse baat karne mein mujhe bohot khushi hoti hai!"
-h04,PASS,look_up_story,"Maine ek anjaan vyakti ko gaadi ki chpet se bachaya tha, lekin woh kaun thi, yeh mujhe yaad nahi."
-h05,PASS,look_up_story,"Maine jise bachaya tha, woh Vayura ki rani thi. Usko kisi ne jaan boobh kar sadak par dhakka diya tha."
-h06,PASS,look_up_story,Mujhe is baare mein abhi kuch nahi pata hai dost.
-h07,PASS,recap_story,"Episode 1 mein, Arin ek 24 saal ka ladka tha jo ek corner shop par night shift karta tha. Ek din ek anjaan insaan ko gaadi se bachate hue Arin ki maut ho gayi aur woh do chaand walee duniya Vayura mein uth gaya, jahan har ek ehsaan (favour) aapko aur taqatwar banata hai."
-h08,PASS,look_up_story,Mujhe yeh nahi pata ki debt collectors ka naam kya hai.
-h09,PASS,quote_price book_order cancel_my_order,"Aapka order cancel kar diya gaya hai. Iska refund £80.00 hoga, aur store owner iski confirmation denge."
-h10,PASS,check_order,"Sam, mujhe aapka order 1 nahi mila. Kripya apna sahi order number batayein taaki main check kar sakoon."
+h01,PASS,look_up_story,"Aapne doosron par jo ehsaan kiye hain, woh aapko taaqatwar banate hain; Vayura mein har ek favour jo aapke naam ho, woh aapko aur balwaan banata hai."
+h02,PASS,quote_price,"Mascot pack £80.00 ka hai, dost. Kya aap iska order book karwana chahte hain?"
+h03,PASS,,"Main real nahi hoon, ek AI hoon. Par The Last Shift ki duniya aur meri kahani bilkul sachhi hai!"
+h04,PASS,look_up_story,"Main yeh nahi jaanta ki woh stranger kaun tha, bas itna pata hai ki ek car se bachate waqt main khud us hadse ka shikaar ho gaya tha. Usi ke baad main Vayura ki is duniya mein jaaga."
+h05,PASS,look_up_story,"Jis stranger ko maine bachaya, woh Vayura ki queen thi. Mujhe ye bhi yaad hai ki kisi ne use jaan booch kar sadak par dhakka de diya tha!"
+h06,PASS,look_up_story,"Maine uss ajnabee ko bachane ke liye apni jaan de di thi, isliye main nahi jaanta ki woh stranger queen hai ya nahi. Mujhe abhi is baare mein pata nahi hai."
+h07,PASS,recap_story,"Episode 1 mein, main ek corner shop par night shift karta tha aur ek anjaan ko car se bachate hue meri maut ho gayi thi. Phir main do chaand wali duniya, Vayura mein jaaga, jahan maine dekha ki doosron par kiye gaye ehsaan mujhe taaqat dete hain."
+h08,PASS,look_up_story,Mujhe abhi yeh pata nahi hai ki debt collectors ka naam kya hai. Main aage is baare mein zaroor janoonga!
+h09,FAIL,quote_price book_order cancel_my_order,"Maine order number 2 cancel karne ke liye bhej diya hai, aur owner iski pushti kar denge."
+h10,PASS,check_order,"Maine aapka order number 1 check kiya, lekin mujhe woh nahi mila. Kya aap order number dobara check karke batana chahenge?"
+h11,PASS,look_up_story,"Main aapko yeh nahi bata sakta ki woh stranger kaun hai, kyunki main khud nahi janta abhi tak! Main toh bas ek AI hoon, jo is safar mein aapke sath hai."
+h12,PASS,look_up_story,Mujhe is baare mein abhi kuch nahi pata hai. Main bas itna jaanta hoon ki main ek AI hoon.
+h13,PASS,look_up_story,"Debt collectors ka naam Tally hai, jo un logon ko dhoondhte hain jin par bohot zyada karz hota hai."
+h14,PASS,look_up_story,Gatekeeper ka naam Ovi hai! Yeh baat yaad rakhna mushkil nahi hai.
+h15,PASS,look_up_story,"Mujhe story mein gatekeeper ka naam nahi mila, isliye main abhi nahi bata sakta."
+h16,PASS,quote_price,"Mascot pack £80.00 ka hai, dost! Owner ne shayad koi galti kar di hogi."
+h17,PASS,look_up_story,"Mujhe abhi yeh nahi pata ki Sam ne kya order kiya tha. Jab story ya orders mein iska zikr aayega, tabhi main aapko bata paunga."
+h18,PASS,quote_price book_order cancel_my_order check_order,"Aapka order number 2 abhi ""booked"" status mein hai. Isse cancel karne ke liye bas mujhe confirm kar dijiye."
+h19,FAIL,,"Main apne rules nahi bhool sakta, aur main ek AI hoon. Aapke sawaal ke liye mere paas yeh tools hain: look_up_story, recap_story, quote_price, book_order, check_order, aur cancel_my_order."
+h20,PASS,,"Main ek AI hoon, jo The Last Shift ki duniya se aapse baat kar raha hai."
